@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عمليه حسابية</title>
+    <style>
+        /* تصميم الصفحة للوضع الداكن */
+        body {
+            font-family: 'Tahoma', 'Arial', sans-serif;
+            background-color: #121212;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+        }
+
+        #question-area h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            background-color: #ff4d6d;
+            border: none;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        button:hover {
+            background-color: #ff758f;
+            transform: scale(1.05);
+        }
+
+        /* منطقة الجمع المتحركة */
+        #animation-area {
+            display: none;
+            position: relative;
+            font-size: 4rem;
+            font-weight: bold;
+            line-height: 1.2;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        #animation-area.hidden {
+            display: none;
+        }
+
+        .calc-line {
+            border-bottom: 4px solid white;
+            width: 250px;
+            margin: 10px auto;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .result-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .result-text {
+            color: #ff4d6d;
+            font-size: 4rem;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            margin: 0;
+        }
+
+        .heart {
+            font-size: 4rem;
+            color: #ff4d6d;
+            animation: beat 1s infinite alternate;
+            margin-top: 10px;
+            display: none;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.2); }
+        }
+        
+        /* توقيع المصمم */
+        .designer-signature {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .designer-signature span {
+            color: #ff4d6d;
+            font-weight: bold;
+        }
+
+        /* تحسين العرض للموبايل */
+        @media (max-width: 600px) {
+            #question-area h1 { font-size: 2rem; }
+            #animation-area { font-size: 2.5rem; }
+            .result-text { font-size: 2.5rem; }
+            .designer-signature { font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- منطقة السؤال -->
+    <div id="question-area" class="container">
+        <h1>"100 + 55 = ؟"</h1>
+        <button onclick="startAnimation()">احسب النتيجة</button>
+    </div>
+
+    <!-- منطقة الأنيميشن -->
+    <div id="animation-area" class="container hidden">
+        <div id="step1">100</div>
+        
+        <div id="step2" style="opacity: 0;">+ 55</div>
+        
+        <div class="calc-line" id="line"></div>
+        
+        <div class="result-container">
+            <div id="final-result" class="result-text">MISS YOU</div>
+            <div class="heart">❤️</div>
+        </div>
+    </div>
+
+    <!-- توقيع المصمم -->
+    <div class="designer-signature">
+<p>جميع الحقوق محفوظة &copy; 2026 - منصة <strong>عمليه حسابية</strong></p>
+ ✨ Designed by <span>Hanin</span> 
+    </div>
+
+    <script>
+        function startAnimation() {
+            // إخفاء السؤال وعرض منطقة الأنيميشن
+            document.getElementById('question-area').style.display = 'none';
+            const animationArea = document.getElementById('animation-area');
+            animationArea.classList.remove('hidden');
+            animationArea.style.display = 'flex';
+
+            // تسلسل الحركات
+            
+            // ظهور علامة +
+            setTimeout(() => {
+                document.getElementById('step2').style.opacity = '1';
+            }, 800);
+
+            // ظهور الخط
+            setTimeout(() => {
+                document.getElementById('line').style.opacity = '1';
+            }, 1600);
+
+            // إخفاء الأرقام واظهار النتيجة
+            setTimeout(() => {
+                // إخفاء العمليات الحسابية
+                document.getElementById('step1').style.display = 'none';
+                document.getElementById('step2').style.display = 'none';
+                document.getElementById('line').style.display = 'none';
+                
+                // إظهار النتيجة
+                const finalResult = document.getElementById('final-result');
+                finalResult.style.opacity = '1';
+                
+                // إظهار القلب
+                document.querySelector('.heart').style.display = 'block';
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
